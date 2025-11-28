@@ -17,11 +17,11 @@ code: |
 
         double result = 0.0;
         for (int rep = 0; rep < repetitions; rep++) {
-            double result = 0.0;
+            double eval = 0.0;
             for (int i = 0; i <= degree; i++) {
-                result = coeffs[i] + x * result;
+                eval = coeffs[i] + x * eval;
             }
-            result += result;
+            result += eval;
         }
 
         printf("%.6f\n", result / repetitions);
@@ -38,10 +38,9 @@ code: |
     }
 arguments: [1000, 0.5, 1000000]
 compile_options: [-pipe, -O3, -march=native, -fomit-frame-pointer]
-expected_stdout: !!binary |
-    MS4zODYyOTQK
+expected_stdout: !!binary MS4zODYyOTQK
 niceness: -20
-affinity: [6]
+affinity: [5]
 ---
 name: optimized
 measurement_mode: internal

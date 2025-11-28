@@ -26,10 +26,9 @@ code: |
     }
 arguments: [20]
 compile_options: [-pipe, -O3, -march=native, -fomit-frame-pointer]
-expected_stdout: !!binary |
-    MjcyNDAwNjAwCg==
+expected_stdout: !!binary MjcyNDAwNjAwCg==
 niceness: -20
-affinity: [6]
+affinity: [5]
 ---
 name: optimized
 measurement_mode: internal
