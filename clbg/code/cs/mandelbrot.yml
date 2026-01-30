@@ -20,11 +20,11 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/ma
 
     public class Program
     {
-        [DllImport("libmeasurements", EntryPoint = "start_measurement")]
-        private static extern bool start_measurement();
+        [DllImport("libsignals", EntryPoint = "start_gl")]
+        private static extern bool start_gl();
 
-        [DllImport("libmeasurements", EntryPoint = "end_measurement")]
-        private static extern void end_measurement();
+        [DllImport("libsignals", EntryPoint = "end_gl")]
+        private static extern void end_gl();
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         static unsafe byte GetByte(double* pCrb, double Ciby)
@@ -59,10 +59,10 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/ma
 
         public static unsafe void Main(string[] args)
         {
-            while (start_measurement())
+            while (start_gl())
             {
                 run_benchmark(args);
-                end_measurement();
+                end_gl();
             }
         }
 
@@ -561521,7 +561521,7 @@ expected_stdout: !!binary |
 niceness: -20
 ---
 name: release
-measurement_mode: internal
+mode: internal
 ---
 name: release
-measurement_mode: external
+mode: external

@@ -31,11 +31,11 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fa
         static readonly ArrayPool<byte> bytePool = ArrayPool<byte>.Shared;
         static readonly ArrayPool<int> intPool = ArrayPool<int>.Shared;
 
-        [DllImport("libmeasurements", EntryPoint = "start_measurement")]
-        private static extern bool start_measurement();
+        [DllImport("libsignals", EntryPoint = "start_gl")]
+        private static extern bool start_gl();
 
-        [DllImport("libmeasurements", EntryPoint = "end_measurement")]
-        private static extern void end_measurement();
+        [DllImport("libsignals", EntryPoint = "end_gl")]
+        private static extern void end_gl();
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         static byte[] Bytes(int i, int[] rnds, float[] ps, byte[] vs)
@@ -181,9 +181,9 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fa
             while (true)
             {
                 initialize();
-                if (!start_measurement()) break;
+                if (!start_gl()) break;
                 run_benchmark(args);
-                end_measurement();
+                end_gl();
             }
         }
     }
@@ -1248743,7 +1248743,7 @@ expected_stdout: !!binary |
 niceness: -20
 ---
 name: release
-measurement_mode: internal
+mode: internal
 ---
 name: release
-measurement_mode: external
+mode: external

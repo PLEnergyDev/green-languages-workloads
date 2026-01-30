@@ -1248552,7 +1248552,7 @@ expected_stdout: !!binary |
 niceness: -20
 ---
 name: server
-measurement_mode: internal
+mode: internal
 ---
 name: server
-measurement_mode: external
+mode: external

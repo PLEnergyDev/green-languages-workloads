@@ -16,7 +16,7 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/kn
     #include <string.h>
 
     #include <htslib/khash.h>
-    #include <measurements.h>
+    #include <signals.h>
 
     // Define a custom hash function to use instead of khash's default hash
     // function. This custom hash function uses a simpler bit shift and XOR which
@@ -250,9 +250,9 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/kn
         while (1)
         {
             initialize();
-            if (!start_measurement()) break;
+            if (!start_gl()) break;
             run_benchmark(argc, argv);
-            end_measurement();
+            end_gl();
         }
         return 0;
     }
@@ -1248812,7 +1248812,7 @@ expected_stdout: !!binary |
 niceness: -20
 ---
 name: optimized
-measurement_mode: internal
+mode: internal
 ---
 name: optimized
-measurement_mode: external
+mode: external

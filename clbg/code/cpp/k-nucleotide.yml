@@ -20,7 +20,7 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/kn
     #include <ext/pb_ds/assoc_container.hpp>
     #include <future>
     #include <unistd.h>
-    #include <measurements.h>
+    #include <signals.h>
 
     unsigned char tonum[256],tochar[4];
     static void init()
@@ -166,9 +166,9 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/kn
     {
        while (1) {
            initialize();
-           if (!start_measurement()) break;
+           if (!start_gl()) break;
            run_benchmark(0, NULL);
-           end_measurement();
+           end_gl();
        }
        return 0;
     }
@@ -1248729,7 +1248729,7 @@ expected_stdout: !!binary |
 niceness: -20
 ---
 name: optimized
-measurement_mode: internal
+mode: internal
 ---
 name: optimized
-measurement_mode: external
+mode: external
