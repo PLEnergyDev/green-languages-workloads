@@ -1,5 +1,27 @@
 name: k-nucleotide
 language: cpp
+description: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/knucleotide.html#knucleotide
+    ## Variance
+    Some language implementations have hash tables built-in; some provide a hash table as part of a collections library; some use a third-party hash table library. (For example, use either [khash](http://attractivechaos.github.io/klib/) or [CK_HT](http://concurrencykit.org/doc/ck_ht_init.html) for C language k-nucleotide programs.) The hash table algorithm implemented is likely to be different in different libraries.
+    Please don't implement your own custom "hash table" - it will not be accepted.
+
+    ## The work
+    The work is to use the built-in or library hash table implementation to accumulate count values - lookup the count for a key and update the count in the hash table. Don't optimize away the work.
+    Mapping the DNA letters to the bytes 0, 1, 2, 3, and using a hash function that concatenates those two-byte codes is an acceptable (but not a required) optimization.
+
+    ## How to implement
+    We ask that contributed programs not only give the correct result, but also **use the same algorithm** to calculate that result.
+    Each program should:
+
+    - read line-by-line a redirected [FASTA format](http://en.wikipedia.org/wiki/Fasta_format) file from stdin
+    - extract DNA sequence THREE
+    - **define a procedure/function** to update a hashtable of k-nucleotide keys and count values, for a particular reading-frame   6ven though we'll combine k-nucleotide counts for all reading-frames (grow the **hashtable** from a small default size)
+    - use that procedure/function and hashtable to
+      - count **all** the 1-nucleotide and 2-nucleotide sequences, and write the code and percentage frequency, sorted by descending frequency and then ascending k-nucleotide key
+      - count **all** the 3- 4- 6- 12- and 18-nucleotide sequences, and write the count and code for the specific sequences GGT GGTA GGTATT GGTATTTTAATT GGTATTTTAATTTATAGT
+
+    **diff** program output for this 10KB [input file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/knucleotide-input.txt) (generated with the [fasta program](https://benchmarksgame-team.pages.debian.net/benchmarksgame/performance/fasta.html) N = 1000) with this [output file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/knucleotide-output.txt) to check your program output has the correct format, before you [contribute your program](https://salsa.debian.org/benchmarksgame-team/benchmarksgame/blob/master/README.md).
+    Generate a larger input file (using one of the [fasta programs](https://benchmarksgame-team.pages.debian.net/benchmarksgame/performance/fasta.html) with command line arguments: 25000000 > input25000000.txt) to check program performance.
 code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/knucleotide-gpp-3.html
     /* The Computer Language Benchmarks Game
        https://salsa.debian.org/benchmarksgame-team/benchmarksgame/
@@ -1248713,5 +1248735,5 @@ expected_stdout: !!binary |
 name: optimized
 ---
 name: optimized
-niceness: -20
+nice: -20
 

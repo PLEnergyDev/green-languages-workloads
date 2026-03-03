@@ -1,5 +1,51 @@
 name: regex-redux
 language: java
+description: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/regexredux.html#regexredux
+    ## Background
+    [HN discussion](https://news.ycombinator.com/item?id=25627472) and ["regex engines on a curated set of tasks"](https://github.com/BurntSushi/rebar).
+
+    ## Variance
+    Some language implementations have regex built-in; some provide a regex library; some use a third-party regex library.
+    The regex algorithm implemented is very likely to be different in different libraries.
+
+    ## The work
+    The work is to use the same simple regex patterns and actions to manipulate FASTA format data. Don't optimize away the work.
+
+    ## How to implement
+    We ask that contributed programs not only give the correct result, but also **use the same algorithm** to calculate that result.
+    Each program should:
+    - read all of a redirected [FASTA format](http://en.wikipedia.org/wiki/Fasta_format) file from stdin, and record the sequence length
+    - use the same simple regex pattern match-replace to remove FASTA sequence descriptions and all linefeed characters, and record the sequence length
+    - use the same simple regex patterns -
+    agggtaaa|tttaccct
+    [cgt]gggtaaa|tttaccc[acg]
+    a[act]ggtaaa|tttacc[agt]t
+    ag[act]gtaaa|tttac[agt]ct
+    agg[act]taaa|ttta[agt]cct
+    aggg[acg]aaa|ttt[cgt]ccct
+    agggt[cgt]aa|tt[acg]accct
+    agggta[cgt]a|t[acg]taccct
+    agggtaa[cgt]|[acg]ttaccct
+    - representing DNA 8-mers and their reverse complement (with a wildcard in one position), and (one pattern at a time) count matches in the redirected file
+    - write the regex pattern and count
+    - use the same magic regex patterns -
+    tHa[Nt]
+    aND|caN|Ha[DS]|WaS
+    a[NSt]|BY
+    <[^>]*>
+    \|[^|][^|]*\|
+    - to (one pattern at a time, in the same order) match-replace the pattern in the redirected file with -
+    <4>
+    <3>
+    <2>
+    |
+    -
+    - and record the sequence length
+    - write the 3 recorded sequence lengths
+
+    **diff** program output for this 10KB [input file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/regexredux-input.txt) (generated with the [fasta program](https://benchmarksgame-team.pages.debian.net/benchmarksgame/performance/fasta.html N = 1000) with this [output file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/regexredux-output.txt) to check your program output has the correct format, before you [contribute your program](https://salsa.debian.org/benchmarksgame-team/benchmarksgame/blob/master/README.md).
+    Generate a larger input file (using one of the [fasta programs](https://benchmarksgame-team.pages.debian.net/benchmarksgame/performance/fasta.html) with command line arguments: 5000000 > input5000000.txt) to check program performance.
+    Thanks to Jeremy Zerfas for insisting that the programs follow the "one pattern at a time" guideline, and developing the magic regex patterns. Thanks to Matt Brubeck for the good enough magic regex pattern.
 code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/regexredux-graalvmaot-4.html
     /*
        The Computer Language Benchmarks Game
@@ -1248828,5 +1248874,5 @@ expected_stdout: !!binary |
 name: server
 ---
 name: server
-niceness: -20
+nice: -20
 

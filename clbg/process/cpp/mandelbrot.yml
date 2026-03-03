@@ -1,5 +1,18 @@
 name: mandelbrot
 language: cpp
+description: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/mandelbrot.html#mandelbrot
+    ## Background
+    MathWorld: [Mandelbrot Set.](http://mathworld.wolfram.com/MandelbrotSet.html)
+    Mandelbrot output N=200, converted to PNG
+    Thanks to Greg Buchholz for suggesting this task.
+
+    ## How to implement
+    We ask that contributed programs not only give the correct result, but also **use the same algorithm** to calculate that result.
+    Each program should:
+        - plot the Mandelbrot set [-1.5‑i,0.5+i] on an N‑by‑N bitmap. Write output byte‑by‑byte in [portable bitmap format.](http://www-info2.informatik.uni-wuerzburg.de/mitarbeiter/wolfram/lehre/bildformate.html#pbm)
+
+    **cmp** program output for N = 200 with the 5KB [output file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/mandelbrot-output.txt) to check your program’s format before you [contribute your program.](https://salsa.debian.org/benchmarksgame-team/benchmarksgame/blob/master/README.md)
+    Use a larger command‑line argument (16000) to check program performance.
 code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/mandelbrot-gpp-9.html
     // The Computer Language Benchmarks Game
     // https://salsa.debian.org/benchmarksgame-team/benchmarksgame/
@@ -561532,5 +561545,5 @@ expected_stdout: !!binary |
 name: optimized
 ---
 name: optimized
-niceness: -20
+nice: -20
 

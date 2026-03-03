@@ -1,5 +1,23 @@
 name: fasta
 language: cs
+description: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/description/fasta.html#fasta
+    ## Variance
+    Please don't optimize the cumulative-probabilities lookup (for example, by using a scaling factor) or naïve LCG arithmetic - those programs will not be accepted.
+
+    ## How to implement
+    - Generate DNA sequences, by copying from a given sequence
+    - Generate DNA sequences, by weighted random selection from 2 alphabets
+    - Convert the expected probability of selecting each nucleotide into cumulative probabilities
+    - Match a random number against those cumulative probabilities to select each nucleotide (use linear search or binary search)
+    - Use this naïve linear congruential generator to calculate a random number each time a nucleotide needs to be selected (don't cache the random number sequence):
+      - **IM** = 139968
+      - **IA** = 3877
+      - **IC** = 29573
+      - **Seed** = 42
+      - **Random (Max) Seed** = (Seed * IA + IC) modulo IM = Max * Seed / IM
+
+    **diff** program output N = 1000 with this 10KB [output file](https://benchmarksgame-team.pages.debian.net/benchmarksgame/download/fasta-output.txt) to check your program output has the correct format, before you [contribute your program.](https://salsa.debian.org/benchmarksgame-team/benchmarksgame/blob/master/README.md)
+    Use a larger command line argument (25000000) to check program performance
 code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fasta-csharpaot-5.html
     // The Computer Language Benchmarks Game
     // https://salsa.debian.org/benchmarksgame-team/benchmarksgame/
@@ -1248722,5 +1248740,5 @@ expected_stdout: !!binary |
 name: release
 ---
 name: release
-niceness: -20
+nice: -20
 
