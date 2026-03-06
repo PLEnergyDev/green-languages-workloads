@@ -10,7 +10,6 @@ code: |
 
     int main(int argc, char **argv) {
         int n = std::stoi(argv[1]);
-        int repetitions = (argc > 2) ? std::stoi(argv[2]) : 1000;
 
         std::vector<double> A(n * n);
         std::vector<double> B(n * n);
@@ -23,7 +22,7 @@ code: |
         }
 
         double result = 0.0;
-        for (int rep = 0; rep < repetitions; rep++) {
+        for (int r = 0; r < 1000; r++) {
             for (int i = 0; i < n; i++) {
                 for (int j = 0; j < n; j++) {
                     double sum = 0.0;
@@ -36,7 +35,7 @@ code: |
             result += C[n*n - 1];
         }
 
-        std::cout << static_cast<int>(result / repetitions) << std::endl;
+        std::cout << static_cast<int>(result / 1000) << std::endl;
         return 0;
     }
 arguments: [200, 1000]
