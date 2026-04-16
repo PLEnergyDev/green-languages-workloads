@@ -324,6 +324,7 @@ compile_options:
     - -mfpmath=sse
     - -msse3
     - -std=c++11
+    - -include functional
     - -lpthread
 expected_stdout: !!binary |
     Pk9ORSBIb21vIHNhcGllbnMgYWx1CkdHQ0NHR0dDR0NHR1RHR0NUQ0FDR0NDVEdUQUFUQ0NDQUdD
