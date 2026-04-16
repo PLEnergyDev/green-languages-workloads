@@ -321,7 +321,7 @@ compile_options:
     - -O3
     - -fomit-frame-pointer
     - -march=native
-    - mfpmath=sse
+    - -mfpmath=sse
     - -msse3
     - -std=c++11
     - -lpthread

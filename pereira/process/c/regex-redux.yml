@@ -226,7 +226,7 @@ compile_options:
     - -fomit-frame-pointer
     - -march=native
     - -fopenmp
-    - -lpcre
+    - -lpcre2-8
 stdin: !!binary | # fasta 7000000
     Pk9ORSBIb21vIHNhcGllbnMgYWx1CkdHQ0NHR0dDR0NHR1RHR0NUQ0FDR0NDVEdUQUFUQ0NDQUdD
     QUNUVFRHR0dBR0dDQ0dBR0dDR0dHQ0dHQQpUQ0FDQ1RHQUdHVENBR0dBR1RUQ0dBR0FDQ0FHQ0NU
