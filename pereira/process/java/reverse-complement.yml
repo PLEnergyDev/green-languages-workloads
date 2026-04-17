@@ -80,7 +80,7 @@ code: | # https://github.com/greensoftwarelab/Energy-Languages/blob/1356528173d6
           private byte[] a;
           private Status status;
           private Finder previous;
-          private boolean done = false;
+          private volatile boolean done = false;
           
           public Finder(byte[] a, int size, Finder previous)
           {
@@ -135,7 +135,7 @@ code: | # https://github.com/greensoftwarelab/Energy-Languages/blob/1356528173d6
           private int end;
           private int start;
           private Mapper previous;
-          private boolean done = false;
+          private volatile boolean done = false;
           
           public Mapper(int start, int end, Mapper previous)
           {
