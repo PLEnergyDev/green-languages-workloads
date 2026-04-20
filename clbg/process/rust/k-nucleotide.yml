@@ -214,15 +214,15 @@ code: | # https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/kn
 compile_options: [--release]
 dependencies:
     - name: futures
-      version: 0.1
+      version: "0.1"
     - name: tokio-threadpool
-      version: 0.1
+      version: "0.1"
     - name: itertools
-      version: 0.10
+      version: "0.10"
     - name: num
-      version: 0.4
+      version: "0.4"
     - name: hashbrown
-      version: 0.14
+      version: "0.14"
 settings:
     rustflags: "-C target-cpu=native -C codegen-units=1"
 stdin: !!binary | # fasta 7000000
