@@ -1248624,5 +1248624,5 @@ stdin: !!binary | # fasta 7000000
 name: server
 ---
 name: server
-nice: -20
+niceness: -20
 

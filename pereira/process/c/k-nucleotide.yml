@@ -1248801,5 +1248801,5 @@ stdin: !!binary | # fasta 7000000
 name: optimized
 ---
 name: optimized
-nice: -20
+niceness: -20
 

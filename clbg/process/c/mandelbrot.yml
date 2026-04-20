@@ -561520,4 +561520,4 @@ expected_stdout: !!binary |
 name: optimized
 ---
 name: optimized
-nice: -20
+niceness: -20
