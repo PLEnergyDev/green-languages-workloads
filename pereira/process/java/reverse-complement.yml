@@ -624508,9 +624508,4 @@ stdin: !!binary | # fasta 3500000
     Y2FnYWd0YXRhYWNhZ3R0Z2NnYWd0Z2FhYWFhY2NnYWMKZ2FhdHR0YXRhY3RhYXRhY2djdHR0Y2Fj
     dGF0dGdnY3RhY2FhYWF0YWdnZ2FhZ2FndHR0Y2FhdGNhdGdhCmdhZ2dnYWd0YXRhdGdnYXRnY3R0
     dGd0YWdjdGFhYWdndGFnYWFjZ3QK
----
-name: server
----
-name: server
-niceness: -20
 

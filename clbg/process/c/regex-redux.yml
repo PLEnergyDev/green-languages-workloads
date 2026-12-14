@@ -1248820,9 +1248820,4 @@ expected_stdout: !!binary |
     IDIxNTEKYWdnZ3RbY2d0XWFhfHR0W2FjZ11hY2NjdCAyMDAwCmFnZ2d0YVtjZ3RdYXx0W2FjZ110
     YWNjY3QgMjI1MAphZ2dndGFhW2NndF18W2FjZ110dGFjY2N0IDMwNTIKCjcxMTY2NzQ1CjcwMDAw
     MDAwCjM4MzQzMTc4Cg==
----
-name: optimized
----
-name: optimized
-niceness: -20
 

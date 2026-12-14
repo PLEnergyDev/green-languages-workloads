@@ -1248704,9 +1248704,4 @@ stdin: !!binary | # fasta 7000000
     Y2NnY3RndGd0Z2dhYXRhY2N0Y3RhdHRnYXRhdGFjYWFndGdhY3R0dGN0Y2dndGFhdGFhY2cKY2Fj
     dHRjYWNhYXRndGd0dGd0dHRjdHR0dGN0YXRndGF0dHR0Z2NhYWdhZ2FhYWdhYWdjdHRhZ3RhdGFn
     Cmd0YWNhY2N0Y2FnYWdhdGd0dHRjCg==
----
-name: optimized
----
-name: optimized
-niceness: -20
 
